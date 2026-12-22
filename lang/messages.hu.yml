@@ -1,0 +1,17 @@
+# Az AI Translate plugin szövegei, magyarul. Egy site a saját app/localization.hu.yml-jében írja felül őket.
+ai_translate:
+  title: "AI fordítás"
+  not_configured: "Az AI fordítás még nincs beállítva. Adj meg egy DeepL vagy OpenAI-kompatibilis API-kulcsot a .env fájlban az oldalak fordításához."
+  setup_hint: "Állítsd be az alábbiak egyikét a site .env fájljában (a kulcsok szerveroldalon maradnak, soha nem kerülnek a böngészőbe):"
+  no_target_locales: "Adj hozzá több nyelvet a lapis.config.php `locales` beállításához az oldal fordításához."
+  save_page_first: "Előbb mentsd el ezt az oldalt, mielőtt másik nyelvre fordítod."
+  provider_label: "Szolgáltató: {$provider}"
+  provider_deepl: "DeepL"
+  provider_openai: "OpenAI-kompatibilis LLM"
+  target_locale: "Célnyelv"
+  draft_notice: "A fordítások mindig piszkozatként mentődnek, és soha nem jelennek meg automatikusan. Publikálás előtt nézd át a változásokat a Visual Diff nézetben."
+  translate_button: "Fordítás piszkozatba"
+  translating: "Fordítás…"
+  success: "{$count} blokk lefordítva {$locale} nyelvre piszkozatként."
+  open_draft: "Lefordított piszkozat megnyitása"
+  invalid_request: "Kérlek válassz érvényes oldalt és célnyelvet."

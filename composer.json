@@ -1,0 +1,60 @@
+{
+    "name": "lapis/ai-translate",
+    "description": "AI translation for Lapis CMS (DeepL and OpenAI-compatible LLMs into drafts)",
+    "type": "library",
+    "keywords": [
+        "lapis",
+        "lapis-plugin",
+        "cms"
+    ],
+    "homepage": "https://lapis-cms.dev",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/lapis-cms/ai-translate-plugin/issues",
+        "source": "https://github.com/lapis-cms/ai-translate-plugin",
+        "docs": "https://lapis-cms.dev/docs/plugins"
+    },
+    "require": {
+        "php": "^8.5",
+        "lapis/cms": "^1.1"
+    },
+    "require-dev": {
+        "pestphp/pest": "^5.3",
+        "carthage-software/mago": "^1.62"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lapis\\AiTranslate\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lapis\\AiTranslate\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "format": "mago fmt",
+        "lint": "mago lint",
+        "analyze": "mago analyze",
+        "check": [
+            "mago fmt --check",
+            "@lint",
+            "@analyze",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": [
+                    "PKSA-255c-td5d-vgjc"
+                ]
+            }
+        }
+    },
+    "minimum-stability": "stable"
+}

@@ -1,0 +1,17 @@
+# The AI Translate plugin's texts, English. A site overrides them in its own app/localization.en.yml.
+ai_translate:
+  title: "AI Translate"
+  not_configured: "AI Translate is not configured yet. Add a DeepL or OpenAI-compatible API key to your .env file to enable page translations."
+  setup_hint: "Set one of the following in your site's .env file (keys are kept server-side and never sent to the browser):"
+  no_target_locales: "Add more languages to `locales` in lapis.config.php to translate this page."
+  save_page_first: "Save this page first before translating it into another language."
+  provider_label: "Provider: {$provider}"
+  provider_deepl: "DeepL"
+  provider_openai: "OpenAI-compatible LLM"
+  target_locale: "Target language"
+  draft_notice: "Translations are always saved as drafts and never published automatically. Review every change in Visual Diff before publishing."
+  translate_button: "Translate into draft"
+  translating: "Translating…"
+  success: "Translated {$count} block(s) into {$locale} as a draft."
+  open_draft: "Open translated draft"
+  invalid_request: "Please choose a valid page and target language."
