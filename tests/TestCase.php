@@ -7,10 +7,15 @@ namespace Lapis\AiTranslate\Tests;
 use Lapis\Content\BlockRepository;
 use Lapis\Content\Page;
 use Lapis\Content\PageRepository;
+use Lapis\Mcp\McpContext;
+use Lapis\Mcp\McpServer;
 use Lapis\Testing\LapisTestCase;
 use Override;
 
 use function bin2hex;
+use function is_array;
+use function json_decode;
+use function json_encode;
 use function putenv;
 use function random_bytes;
 
@@ -128,5 +133,22 @@ abstract class TestCase extends LapisTestCase
         $blocks->publish([$scope]);
 
         return $source;
+    }
+
+    /**
+     * Dispatches one JSON-RPC 2.0 payload through Lapis's MCP server and decodes the reply.
+     *
+     * @param array<string, mixed> $payload
+     * @return array<string, mixed>
+     */
+    protected function mcpRpc(array $payload, ?McpContext $context = null): array
+    {
+        $server = $this->container->get(McpServer::class);
+        $raw = (string) $server->handleMessage((string) json_encode($payload), $context);
+        /** @var mixed $decoded */
+        $decoded = json_decode($raw, associative: true);
+
+        /** @var array<string, mixed> */
+        return is_array($decoded) ? $decoded : [];
     }
 }

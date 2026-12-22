@@ -87,3 +87,12 @@ Examples:
 # Translate the Hungarian /about page into German
 ./lapis translate:page about de --source=hu
 ```
+
+## MCP Tools
+
+When running on Lapis CMS 1.3+, the plugin automatically registers two tools via `Lapis\Events\McpRegistering`:
+
+| Tool | Access | Description |
+|---|---|---|
+| `translate_status` | Read-only | Reports whether translation is configured, the active provider name (never API keys), configured locales, and stored pages with missing linked translations. |
+| `translate_page` | Write (draft-only) | Translates a stored page (`page_id`, `target_locale`) into an unpublished draft attributed to the calling MCP user; never auto-publishes. |
