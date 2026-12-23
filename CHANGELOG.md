@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-23
+
+- Remove the Composer advisory exception and test with the patched Tempest 3.x branch.
+- Audit dependencies weekly, pin GitHub Actions and verify Packagist updates after each release.
+
 ## 1.1.0 – 2026-12-22
 
 - Added MCP tools (`translate_status`, `translate_page`) via `Lapis\Events\McpRegistering` with safe status reporting (never exposing API keys), read-only enforcement, draft-only page translation, and MCP user attribution. Requires `lapis/cms ^1.3`.
