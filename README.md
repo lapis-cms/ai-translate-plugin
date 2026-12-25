@@ -1,8 +1,10 @@
 # lapis/ai-translate
 
-Draft-first AI translation plugin for [Lapis CMS](https://lapis-cms.dev). Translate any page—its title, description, `text`, `richtext`, `link` labels, `image` alt text, and nested `repeat` / `sections` content—into another configured locale using **DeepL** or any **OpenAI-compatible LLM**, with zero extra PHP or JS dependencies.
+Translate a [Lapis CMS](https://lapis-cms.dev) page into another language configured on your site. Choose **DeepL** or an **OpenAI-compatible language model**. You do not need additional PHP or JavaScript packages.
 
-Every translation is written exclusively to **drafts** (`BlockRepository::saveDraft()`), never auto-published, so editors review all changes with Lapis's built-in Visual Diff before going live.
+The plugin translates the page title and description, `text` and `richtext` blocks, `link` labels, `image` alt text and content nested in `repeat` or `sections`.
+
+`BlockRepository::saveDraft()` saves the translation as a draft. Use **Visual Diff** to compare versions before you publish.
 
 ## Installation
 
@@ -95,4 +97,4 @@ When running on Lapis CMS 1.3+, the plugin automatically registers two tools via
 | Tool | Access | Description |
 |---|---|---|
 | `translate_status` | Read-only | Reports whether translation is configured, the active provider name (never API keys), configured locales, and stored pages with missing linked translations. |
-| `translate_page` | Write (draft-only) | Translates a stored page (`page_id`, `target_locale`) into an unpublished draft attributed to the calling MCP user; never auto-publishes. |
+| `translate_page` | Write (draft-only) | Translates a stored page (`page_id`, `target_locale`) into an unpublished draft attributed to the calling MCP user. The editor decides when to publish. |
